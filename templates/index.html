@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediaPulse - Descargador Universal</title>
+    <style>
+        /* ANIMACIÓN DE FONDO FLUIDO */
+        @keyframes gradientBg {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 20px rgba(0, 242, 254, 0.2); }
+            50% { box-shadow: 0 0 35px rgba(79, 172, 254, 0.5); }
+            100% { box-shadow: 0 0 20px rgba(0, 242, 254, 0.2); }
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(-45deg, #0f0c29, #24243e, #302b63, #0f172a);
+            background-size: 400% 400%;
+            animation: gradientBg 12s ease infinite;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* TARJETA CON EFECTO VIDRIO ESMERILADO (GLASSMORPHISM) */
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 440px;
+            text-align: center;
+            animation: pulseGlow 4s infinite;
+        }
+
+        .logo-icon {
+            font-size: 2.8rem;
+            margin-bottom: 5px;
+            display: inline-block;
+            background: linear-gradient(45deg, #00f2fe, #4facfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h1 {
+            margin: 0 0 5px 0;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, #ffffff, #a1c4fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p.subtitle {
+            font-size: 0.85rem;
+            color: #b3c5e6;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            font-size: 0.8rem;
+            color: #8da2fb;
+            margin: 12px 0 5px 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="url"], select {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.6);
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input[type="url"]:focus, select:focus {
+            border-color: #00f2fe;
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+        }
+
+        select option {
+            background: #1e1e2f;
+            color: #fff;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            color: #000;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .badges {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            font-size: 0.75rem;
+            color: #7b8ab8;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 4px 10px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="logo-icon">⚡</div>
+        <h1>MediaPulse</h1>
+        <p class="subtitle">Descargador de videos, películas y audio en alta velocidad</p>
+
+        <form action="/download" method="POST">
+            <label for="url">Enlace del video o multimedia</label>
+            <input type="url" id="url" name="url" placeholder="https://..." required autocomplete="off">
+            
+            <label for="format_option">Calidad y Formato</label>
+            <select name="format_option" id="format_option">
+                <option value="video_best">🎬 Video: Máxima calidad (MP4)</option>
+                <option value="video_720">📱 Video: Ahorro espacio / 720p</option>
+                <option value="audio">🎵 Audio: Extraer pista de sonido (M4A)</option>
+            </select>
+
+            <button type="submit">Iniciar Descarga</button>
+        </form>
+
+        <div class="badges">
+            <span class="badge">YouTube</span>
+            <span class="badge">TikTok</span>
+            <span class="badge">Vimeo</span>
+            <span class="badge">+1000 Sitios</span>
+        </div>
+    </div>
+
+</body>
+</html>
